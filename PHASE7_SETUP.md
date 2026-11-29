@@ -36,3 +36,5 @@ Acceptance: local QA script green, repository published with workflow in root, a
 Build-side checks: PHP 8.4.24, Node 22.16.0; 44 PHP syntax checks, 4 JS syntax checks, 6 smoke suites passed. YAML parsed and required triggers verified. Deliberately failing temporary test and PHP syntax error each returned nonzero; temporary files were removed. GitHub-hosted execution and Composer installation were not run in the build environment. Windows execution must be verified locally. No production deployment or credentials are included.
 
 References: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax ; https://github.com/shivammathur/setup-php ; https://github.com/actions/checkout ; https://github.com/actions/setup-node
+
+**Phase 8 note:** The initial GitHub run succeeded. The final release uses setup-node@v5 (Node 22 lint target retained); see INSTALLATION.md and FINAL_ACCEPTANCE.md for final verification.
