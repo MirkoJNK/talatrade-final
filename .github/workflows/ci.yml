@@ -1,0 +1,54 @@
+name: TalaTrade CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-checks:
+    name: PHP 8.4 and JavaScript quality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mysqli, mongodb, mbstring, sockets, curl, zip
+          tools: composer:v2
+          coverage: none
+        env:
+          fail-fast: true
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate PHP and Composer dependencies
+        run: |
+          php -r 'foreach (["mysqli", "mongodb", "mbstring", "sockets", "curl", "zip"] as $ext) { if (!extension_loaded($ext)) { fwrite(STDERR, "Missing PHP extension: $ext\n"); exit(1); } }'
+          composer validate --no-check-publish
+          if [ ! -f composer.lock ]; then
+            echo '::warning::No composer.lock committed; dependency versions will be resolved for this run. Commit the generated lock file for reproducible installs.'
+          fi
+          composer install --no-interaction --prefer-dist --no-progress --no-scripts
+          composer check-platform-reqs
+
+      - name: PHP syntax validation
+        run: php scripts/run_ci.php php-lint
+
+      - name: JavaScript syntax validation
+        run: php scripts/run_ci.php js-lint
+
+      - name: Six automated smoke-test suites
+        run: php scripts/run_ci.php smoke

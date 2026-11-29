@@ -1,0 +1,4 @@
+# Apache: keep database dumps and local project metadata off HTTP.
+<FilesMatch "(^\.|\.sql$|\.md$|^composer\.(json|lock)$)">
+    Require all denied
+</FilesMatch>

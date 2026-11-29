@@ -1,0 +1,18 @@
+/.env
+/vendor/
+*.log
+/.idea/
+/.vscode/
+
+/includes/vendor/
+
+# Local secrets and generated dependency files (keep composer.lock tracked).
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+/node_modules/
+/backups/
+/exports/

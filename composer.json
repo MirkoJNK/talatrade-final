@@ -1,0 +1,18 @@
+{
+  "name": "talatrade/integration-project",
+  "description": "TalaTrade asynchronous order event processing",
+  "type": "project",
+  "require": {
+    "php": "^8.3",
+    "ext-mysqli": "*",
+    "ext-mongodb": "*",
+    "ext-mbstring": "*",
+    "ext-sockets": "*",
+    "php-amqplib/php-amqplib": "^3.7"
+  },
+  "config": {
+    "vendor-dir": "includes/vendor",
+    "sort-packages": true,
+    "allow-plugins": false
+  }
+}
